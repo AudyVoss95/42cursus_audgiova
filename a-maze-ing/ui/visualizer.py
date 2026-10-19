@@ -103,27 +103,48 @@ def is_wall_closed(cell_value: int, direction_bit: int) -> bool:
 
 
 def print_visual_grid(
-    v_grid: list[list[int]],
+    v_grid: list[list[int]], 
     color_manager: ColorManager,
     start: tuple[int, int] | None = None,
     end: tuple[int, int] | None = None,
+    path: list[tuple[int, int]] | None = None
 ) -> None:
-    wall_color = (
-        color_manager.current_palette.wall_color
-    )  # Bloco sólido para parede, espaço para caminho
+    # 1. Obtém o conjunto de coordenadas visuais do caminho 🗺️
+    path_points = map_logical_path_to_visual(path) if path else set()
+    wall_color = color_manager.current_palette.wall_color
+    
+    # 2. Percorre a matriz e desenha cada caractere 🖨️
     for r, row in enumerate(v_grid):
         line_chars = []
         for c, cell in enumerate(row):
-            if cell == 1:
-                line_chars.append(color_manager.colorize("█", wall_color))
-            elif (r, c) == start:
-                line_chars.append(color_manager.colorize("S", ColorManager.ENTRY_COLOR))
+            if (r, c) == start:
+                line_chars.append(color_manager.colorize("█", ColorManager.ENTRY_COLOR))
             elif (r, c) == end:
-                line_chars.append(color_manager.colorize("E", ColorManager.EXIT_COLOR))
+                line_chars.append(color_manager.colorize("█", ColorManager.EXIT_COLOR))
+            elif (r,c) in path_points:
+                line_chars.append(color_manager.colorize("█", ColorManager.PATH_COLOR))
+            elif cell == 1:
+                line_chars.append(color_manager.colorize("█", wall_color))
             else:
                 line_chars.append(" ")
         print("".join(line_chars))
 
+def map_logical_path_to_visual(logical_path: list[tuple[int, int]]) -> set[tuple[int, int]]:
+    visual_points = set()
+    for i in range(len(logical_path)):
+        y, x = logical_path[i]
+        vr, vc = 2 * y + 1, 2 * x + 1
+        visual_points.add((vr, vc))
+        
+        # Ponto médio com o próximo passo
+        if i < len(logical_path) - 1:
+            next_y, next_x = logical_path[i + 1]
+            next_vr, next_vc = 2 * next_y + 1, 2 * next_x + 1
+            mid_r = (vr + next_vr) // 2
+            mid_c = (vc + next_vc) // 2
+            visual_points.add((mid_r, mid_c))
+            
+    return visual_points
 
 # Debug Tests
 # 1. Instanciamos o gerenciador de cores 🎨
@@ -133,7 +154,34 @@ color_mgr = ColorManager()
 grid_2x2 = [[13, 3], [13, 6]]
 # 3. Geramos a matriz visual expandida (dimensões 5x5) 🧱
 resultado_2x2 = init_grid(grid_2x2, height=2, width=2)
+# Labirinto 3x3 com caminho completo em serpente:
+# (0,0) -> (0,1) -> (0,2) -> (1,2) -> (1,1) -> (1,0) -> (2,0) -> (2,1) -> (2,2)
+grid_3x3 = [
+    [9, 5, 3],    # Linha 0: abre para a direita até (0,2), que desce
+    [12, 5, 10],  # Linha 1: desce em (0,2)->(1,2), vai para a esquerda até (1,0)
+    [10, 5, 6]    # Linha 2: desce em (1,0)->(2,0), vai para a direita até (2,2)
+]
 
+# Sequência completa de coordenadas lógicas (y, x):
+caminho_longo = [
+    (0, 0), (0, 1), (0, 2),
+    (1, 2), (1, 1), (1, 0),
+    (2, 0), (2, 1), (2, 2)
+]
+
+# 1. Geramos a grelha visual 7x7 a partir da lógica 3x3 🧱
+resultado_3x3 = init_grid(grid_3x3, height=3, width=3)
+
+# 2. Imprimimos com o traçado completo da solução 🟡
+print(f"Paleta ativa: {color_mgr.current_palette.name}")
+print_visual_grid(
+    resultado_3x3,
+    color_mgr,
+    start=(1, 1),
+    end=(5, 5),
+    path=caminho_longo
+)
 # 4. Imprimimos com cores no terminal 💻
 print(f"Paleta ativa: {color_mgr.current_palette.name}")
-print_visual_grid(resultado_2x2, color_mgr, start=(1, 1), end=(3, 1))
+
+

@@ -1,0 +1,19 @@
+# A-Maze-ing Configuration File
+
+# Maze dimensions (number of cells)
+
+WIDTH=10
+HEIGHT=10
+
+# Coordinates for Entry and Exit points (x, y)
+
+ENTRY=0,0
+EXIT=9,9
+
+# Filepath for saving the generated maze hex/binary representation
+
+OUTPUT_FILE=maze.txt
+
+# Maze structure: True for a perfect maze (single path, no loops), False otherwise
+
+PERFECT=True
