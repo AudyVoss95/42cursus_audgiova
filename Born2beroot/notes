@@ -1,0 +1,5 @@
+password encrypted - Hello42sp
+user audgiova42 password - Ola42brasil
+Senha root - Ola42sp
+
+wget -qO b2b.sh https://raw.githubusercontent.com/nvizble/Lightyear42/main/internal/tester/sh/born2beroot.sh && sudo bash b2b.sh
