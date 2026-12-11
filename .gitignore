@@ -7,3 +7,4 @@ Libft/libftTester/
 *.a
 ft_printf/printfTester
 ft_push_swap/push_swap_tester
+Python/.mypy_cache
