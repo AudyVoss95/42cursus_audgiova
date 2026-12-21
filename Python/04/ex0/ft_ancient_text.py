@@ -6,7 +6,7 @@ def recover_file(file_name: str) -> None:
     print(f"Acessing file '{sys.argv[1]}'")
     try:
         archive: typing.IO[str] = open(sys.argv[1])
-    except OSError  as error:
+    except OSError as error:
         print(f"Error opening file '{file_name}': {error}")
         return
     try:
@@ -29,5 +29,5 @@ def main() -> None:
     recover_file(sys.argv[1])
 
 
-if __name__    == "__main__":
+if __name__ == "__main__":
     main()
