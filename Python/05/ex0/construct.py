@@ -17,8 +17,8 @@ def site_packages(prefix: str) -> str:
 def report_open() -> None:
     print("LABORATORY STATUS: You are working in the open\n")
     print(f"Current Python: {sys.executable}")
-    print("Virtual Enviroment: None detected")
-    print("\nWARNING: You are in the global enviroment!")
+    print("Virtual Environment: None detected")
+    print("\nWARNING: You are in the global environment!")
     print("Every reagent you install here leaks into the whole system")
     print(f"\nGlobal reagent instalation path: "
           f"\n{site_packages(sys.base_prefix)}")
@@ -33,8 +33,8 @@ def report_sealed() -> None:
     env_path = sys.prefix
     print("LABORATORY STATUS: The laboratory is sealed")
     print(f"\nCurrent Python: {sys.executable}")
-    print(f"Virtual Enviroment: {env_path}")
-    print("\nSUCCESS: You are working in an isolated enviroment!")
+    print(f"Virtual Environment: {env_path}")
+    print("\nSUCCESS: You are working in an isolated environment!")
     print("Safe to install reagents without affecting")
     print("the global system.\n")
     print(f"Reagent installation path:\n {site_packages(env_path)}")
