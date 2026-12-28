@@ -1,20 +1,48 @@
-*.o
-*.a
-*.out
-*.so
-*.dylib
-a.out
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+# Python — caches e ambientes virtuais
 __pycache__/
 *.py[cod]
 *$py.class
 .venv/
 venv/
-.env
+lab_env/
+env/
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
+*.egg-info/
+poetry.lock
+
+# Variáveis de ambiente e segredos
+.env
+.env.local
+!.env.example
+
+# C / C++ — binários e artefatos de compilação (42)
+*.o
+*.a
+*.so
+*.out
+*.gch
+*.d
+a.out
+*.exe
+
+# Testers e saídas temporárias
+*_tester/
+*Tester/
+libft-god/
+printfTester/
+push_swap_tester/
+test_*.py
+temp/
+tmp/
+*.log
+
+# Editores e Sistema Operacional
+.vscode/
+.idea/
 *.swp
+*.swo
 *~
+.DS_Store
+Thumbs.db
