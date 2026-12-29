@@ -1,36 +1,40 @@
 from .creature import Creature
 from .capability import TransformCapability
 
+
 class Shiftling(Creature, TransformCapability):
-	def __init__(self):
-		super().__init__("Shiftling", "Normal")
+    def __init__(self) -> None:
+        Creature.__init__(self, "Shiftling", "Normal")
+        TransformCapability.__init__(self)
 
-	def attack(self) -> str:
-		if self.transformed:
-			return f"{self._c_name} performs a boosted strike!"
-		return f"{self._c_name} attacks normally."
+    def attack(self) -> str:
+        if self.transformed:
+            return f"{self.c_name} performs a boosted strike!"
+        return f"{self.c_name} attacks normally."
 
-	def transform(self) -> str:
-		self.transformed = True
-		return f"{self._c_name} shifts into a sharper form!"
-	
-	def revert(self) -> str:
-		self.transformed = False
-		return f"{self._c_name} returns to normal!"
+    def transform(self) -> str:
+        self.transformed = True
+        return f"{self.c_name} shifts into a sharper form!"
+
+    def revert(self) -> str:
+        self.transformed = False
+        return f"{self.c_name} returns to normal."
+
 
 class Morphagon(Creature, TransformCapability):
-	def __init__(self):
-		super().__init__("Morphagon", "Normal/Dragon")
+    def __init__(self) -> None:
+        Creature.__init__(self, "Morphagon", "Normal/Dragon")
+        TransformCapability.__init__(self)
 
-	def attack(self) -> str:
-		if self.transformed:
-			return f"{self._c_name} unleashes a devastating morph strikes!"
-		return f"{self._c_name} attacks normally"
+    def attack(self) -> str:
+        if self.transformed:
+            return f"{self.c_name} unleashes a devastating morph strike!"
+        return f"{self.c_name} attacks normally."
 
-	def transform(self) -> str:
-		self.transformed = True
-		return f"{self._c_name} morphs into a dragonic battle form!"
+    def transform(self) -> str:
+        self.transformed = True
+        return f"{self.c_name} morphs into a dragonic battle form!"
 
-	def revert(self) -> str:
-		self.transformed = False
-		return f"{self._c_name} stabilizes its form."
+    def revert(self) -> str:
+        self.transformed = False
+        return f"{self.c_name} stabilizes its form."
