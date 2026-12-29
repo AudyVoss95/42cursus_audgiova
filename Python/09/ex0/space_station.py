@@ -1,0 +1,62 @@
+from pydantic import BaseModel, Field, ValidationError
+from datetime import datetime
+from typing import Any
+
+
+class SpaceStation(BaseModel):
+
+    station_id: str = Field(min_lenght=3, max_lenght=10)
+    name: str = Field(min_lenght=1, max_lenght=50)
+    crew_size: int = Field(ge=1, le=20)
+    power_level: float = Field(ge=0.0, le=100.0)
+    oxygen_level: float = Field(ge=0.0, le=100.0)
+    last_maintenance: datetime
+    is_operational: bool = True
+    note: str | Any = Field(default=None, max_lenght=200)
+
+
+def show_station(station: SpaceStation) -> None:
+    status = "Operacional" if station.is_operational else "Offline"
+    print(
+        f"ID: {station.station_id}\n"
+        f"Name: {station.name}\n"
+        f"Crew: {station.crew_size} people\n"
+        f"Power: {station.power_level}%\n"
+        f"Oxygen: {station.oxygen_level}%\n"
+        f"Status {status}"
+    )
+
+
+def try_station(data: dict[str, Any]):
+    try:
+        station = SpaceStation(**data)
+    except ValidationError as error:
+        print("Expected validation error:")
+        for problem in error.errors():
+            print(problem["msg"])
+        return
+    print("Valid station created:")
+    show_station(station)
+
+
+def main() -> None:
+    valid_data: dict[str, Any] = {
+        "station_id": "ISS001",
+        "name": "International Space Station",
+        "crew_size": 6,
+        "power_level": 85.5,
+        "oxygen_level": 92.3,
+        "last_maintenance": "2024-01-15T10:30:00",
+    }
+    invalid_data = {**valid_data, "crew_size": 25}
+
+    print("Space Station Data Validation")
+    print("=" * 40)
+    try_station(valid_data)
+    print()
+    print("=" * 40)
+    try_station(invalid_data)
+
+
+if __name__ == "__main__":
+    main()
