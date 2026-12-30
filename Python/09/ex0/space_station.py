@@ -40,22 +40,24 @@ def try_station(data: dict[str, Any]) -> None:
 
 
 def main() -> None:
-    valid_data: dict[str, Any] = {
+    valid_station: dict[str, Any] = {
         "station_id": "NCC-1701",
         "name": "USS Enterprise",
-        "crew_size": 6,
-        "power_level": 85.5,
-        "oxygen_level": 92.3,
-        "last_maintenance": "2024-01-15T10:30:00",
+        "crew_size": 7,
+        "power_level": 98.4,
+        "oxygen_level": 99.1,
+        "last_maintenance": "2266-09-08T08:00:00",
+        "is_operational": True,
+        "notes": "Five-year mission - Constitution class"
     }
-    invalid_data = {**valid_data, "crew_size": 25}
+    invalid_stations: dict[str, Any] = {**valid_station, "crew_size": 430}
 
     print("Space Station Data Validation")
     print("=" * 40)
-    try_station(valid_data)
+    try_station(valid_station)
     print()
     print("=" * 40)
-    try_station(invalid_data)
+    try_station(invalid_stations)
 
 
 if __name__ == "__main__":

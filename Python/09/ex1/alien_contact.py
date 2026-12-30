@@ -31,23 +31,31 @@ class AlienContact(BaseModel):
     def check_business_rules(self) -> "AlienContact":
         if not self.contact_id.startswith("AC"):
             raise ValueError('Contact ID must start with "AC"')
-        if self.contact_type == ContactType.PHYSICAL and not self.is_verified:
+        if (
+            self.contact_type == ContactType.PHYSICAL
+            and not self.is_verified
+        ):
             raise ValueError("Physical contact reports must be verified")
-        if self.contact_type == ContactType.TELEPATHIC and self.witness_count < 3:
-            raise ValueError("Telephatic contact requires at least 3 witnesses")
+        if (
+            self.contact_type == ContactType.TELEPATHIC
+            and self.witness_count < 3
+        ):
+            raise ValueError("Telepathic contact requires "
+                             "at least 3 witnesses")
         if self.signal_strength > 7.0 and not self.message_received:
-            raise ValueError("Strong signals (> 7.0) should include received message")
+            raise ValueError("Strong signals (> 7.0) "
+                             "should include received messages")
         return self
 
 
-def show_contact(contact: AlienContact):
+def show_contact(contact: AlienContact) -> None:
     print(
         f"ID: {contact.contact_id}\n"
-        f"Type: {contact.contact_type}\n"
+        f"Type: {contact.contact_type.value}\n"
         f"Location: {contact.location}\n"
         f"Signal: {contact.signal_strength}/10\n"
         f"Duration: {contact.duration_minutes} minutes\n"
-        f"Witnesses: {contact.witness_count}\n"
+        f"Witnesses: {contact.witness_count}"
     )
     if contact.message_received:
         print(f"Message: '{contact.message_received}'")
@@ -56,7 +64,7 @@ def show_contact(contact: AlienContact):
 def try_contact(data: dict[str, Any]) -> None:
     try:
         contact = AlienContact(**data)
-    except ValueError as error:
+    except ValidationError as error:
         print("Expected validation error: ")
         for problem in error.errors():
             print(problem["msg"].removeprefix("Value error, "))
@@ -67,25 +75,22 @@ def try_contact(data: dict[str, Any]) -> None:
 
 def main() -> None:
     valid_data: dict[str, Any] = {
-        "contact_id": "AC_2024_001",
-        "timestamp": "2024-01-15T14:30:00",
-        "location": "Area 51, Nevada",
-        "contact_type": "radio",
-        "signal_strength": 8.5,
-        "duration_minutes": 45,
-        "witness_count": 5,
-        "message_received": "Greetings from Zeta Reticuli",
+        "contact_id": "AC_2267_001",
+        "timestamp": "2267-03-26T14:20:00",
+        "location": "Janus VI",
+        "contact_type": "telepathic",
+        "signal_strength": 8.4,
+        "duration_minutes": 35,
+        "witness_count": 3,
+        "message_received": "NO KILL I",
     }
     invalid_data: dict[str, Any] = {
-        "contact_id": "AC_2024_002",
-        "timestamp": "2024-01-16T09:15:00",
-        "location": "Roswell, New Mexico",
+        **valid_data,
+        "contact_id": "AC_2267_003",
         "contact_type": "telepathic",
-        "signal_strength": 6.2,
-        "duration_minutes": 30,
-        "witness_count": 1,
+        "witness_count": 2,
     }
-    print("Space Station Data Validation")
+    print("Alien Contact Data Validation")
     print("=" * 38)
     try_contact(valid_data)
     print()

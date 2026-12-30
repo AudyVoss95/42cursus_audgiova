@@ -37,6 +37,8 @@ test_*.py
 temp/
 tmp/
 *.log
+data_generator/
+generated_data/
 
 # Editores e Sistema Operacional
 .vscode/
